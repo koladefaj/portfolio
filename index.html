@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kolade Fajimi · LLM Platform Engineer</title>
-<meta name="description" content="Kolade Fajimi is an LLM Platform Engineer at Embedded LLM with 13 patches merged upstream into SGLang, vLLM Semantic Router, LiteLLM and AReaL.">
+<meta name="description" content="Kolade Fajimi is an LLM Platform Engineer at Embedded LLM with 17 patches merged upstream into SGLang, vLLM Semantic Router, LiteLLM and AReaL.">
 <meta property="og:title" content="Kolade Fajimi · LLM Platform Engineer">
-<meta property="og:description" content="13 patches merged upstream into SGLang, vLLM Semantic Router, LiteLLM and AReaL. The serving stack, drawn as one machine.">
+<meta property="og:description" content="17 patches merged upstream into SGLang, vLLM Semantic Router, LiteLLM and AReaL. The serving stack, drawn as one machine.">
 <meta property="og:url" content="https://koladefajimi.com/">
 <meta property="og:image" content="https://koladefajimi.com/assets/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -61,11 +61,11 @@
     <figure class="portrait">
       <img src="assets/kolade.jpg" alt="Kolade Fajimi" width="960" height="960" decoding="async">
       <span class="reg tl"></span><span class="reg tr"></span><span class="reg bl"></span><span class="reg br"></span>
-      <svg class="seal" viewBox="0 0 140 140" role="img" aria-label="Seal: 13 patches merged upstream">
+      <svg class="seal" viewBox="0 0 140 140" role="img" aria-label="Seal: 17 patches merged upstream">
         <defs><path id="seal-arc" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs>
         <circle cx="70" cy="70" r="66"/><circle cx="70" cy="70" r="62"/><circle cx="70" cy="70" r="40"/>
         <text class="seal-ring"><textPath href="#seal-arc" startOffset="0">MERGED UPSTREAM · FOUR PROJECTS · 2026 ·</textPath></text>
-        <text class="seal-n" x="70" y="80" text-anchor="middle">13</text>
+        <text class="seal-n" x="70" y="80" text-anchor="middle">17</text>
         <text class="seal-s" x="70" y="96" text-anchor="middle">PATCHES</text>
       </svg>
     </figure>
@@ -188,8 +188,10 @@
           </figure>
           <h2>The router that decides which model answers</h2>
           <p class="proj"><img src="assets/logos/vllm-project.png" alt="" width="22" height="22"><a href="https://github.com/vllm-project/semantic-router">vllm-project/semantic-router</a> <span>6.4k stars</span></p>
-          <p class="blurb">A programmable decision layer in front of models. I fixed its classify window handling and locked three training environments.</p>
+          <p class="blurb">A programmable decision layer in front of models. I added model catalog entries, fixed its classify window handling and locked three training environments.</p>
           <ol class="claims" start="4">
+            <li><a href="https://github.com/vllm-project/semantic-router/pull/7261"><span class="c-t">Added Tencent Hy4 and Hy4 Flash to the model catalog.</span><span class="c-w">The entries record five benchmark results per model and verify how each model’s reasoning controls translate to OpenRouter requests.</span><span class="c-m"><b>#7261</b> 26 Nov 2026 <i>+3493 −910</i></span></a></li>
+            <li><a href="https://github.com/vllm-project/semantic-router/pull/7260"><span class="c-t">Added NVIDIA Nemotron 3.5 Super VL and Bolt to the model catalog.</span><span class="c-w">Both entries include self-hosted vLLM mappings and five benchmark results for each BF16 checkpoint.</span><span class="c-m"><b>#7260</b> 26 Nov 2026 <i>+3345 −4</i></span></a></li>
             <li><a href="https://github.com/vllm-project/semantic-router/pull/6166"><span class="c-t">The model runtime fails classify windows that have no content room for the request.</span><span class="c-w">Before, every input failed with a bare <code>invalid_input</code> under HTTP 200. Now the request gets a 400 that says why.</span><span class="c-m"><b>#6166</b> 11 Nov 2026 <i>+52 −9</i></span></a></li>
             <li><a href="https://github.com/vllm-project/semantic-router/pull/5101"><span class="c-t">Locked uv environment for the ML model selection trainer.</span><span class="c-w">The trainer installs from a committed lockfile, and torch stays out of the default environment.</span><span class="c-m"><b>#5101</b> 16 Oct 2026 <i>+3040 −3</i></span></a></li>
             <li><a href="https://github.com/vllm-project/semantic-router/pull/5086"><span class="c-t">Locked uv environment for the user feedback classifier.</span><span class="c-w">Adds <code>peft</code> and <code>safetensors</code>, which the code imported but the requirements never listed.</span><span class="c-m"><b>#5086</b> 16 Oct 2026 <i>+2897 −2</i></span></a></li>
@@ -230,7 +232,9 @@
           <h2>The runtime, and the weights it loads</h2>
           <p class="proj"><img src="assets/logos/sgl-project.png" alt="" width="22" height="22"><a href="https://github.com/sgl-project/sglang">sgl-project/sglang</a> <span>38.8k stars</span></p>
           <p class="blurb">A high-performance serving framework. I work where a 4&#8209;bit quantized checkpoint meets the engine and its kernels.</p>
-          <ol class="claims" start="8">
+          <ol class="claims" start="10">
+            <li><a href="https://github.com/sgl-project/sglang/pull/52305"><span class="c-t">Compressed-tensors honors ignore lists that name the shards of fused layers.</span><span class="c-w">The fix restored LFM2-8B-A1B’s responses and raised GSM8K accuracy from 0% to 87% in the PR’s 200-example run.</span><span class="c-m"><b>#52305</b> 28 Nov 2026 <i>+430 −43</i></span></a></li>
+            <li><a href="https://github.com/sgl-project/sglang/pull/52304"><span class="c-t">AWQ honors <code>modules_to_not_convert</code> for fused layers.</span><span class="c-w">The QuantTrio Qwen3.6-27B checkpoint loaded successfully and scored 96.5% on GSM8K in the PR’s 200-example run.</span><span class="c-m"><b>#52304</b> 28 Nov 2026 <i>+580 −19</i></span></a></li>
             <li><a href="https://github.com/sgl-project/sglang/pull/49531"><span class="c-t">GLM-4.7-Flash loads compressed-tensors W4A16 checkpoints.</span><span class="c-w">Before, <code>sglang serve</code> on the AWQ 4-bit checkpoint failed in five places, each one hidden behind the last.</span><span class="c-m"><b>#49531</b> 11 Nov 2026 <i>+684 −26</i></span></a></li>
             <li><a href="https://github.com/sgl-project/sglang/pull/44213"><span class="c-t">NVFP4 W4A4 linear layers are served through FP4 Marlin when <code>--fp4-gemm-backend marlin</code> is set on SM100.</span><span class="c-w">Before, the flag crashed during CUDA-graph capture, because FlashInfer’s <code>mm_fp4</code> has no marlin backend.</span><span class="c-m"><b>#44213</b> 16 Oct 2026 <i>+43 −6</i></span></a></li>
           </ol>
@@ -266,7 +270,7 @@
           <h2>The trainer that feeds the weights back</h2>
           <p class="proj"><img src="assets/logos/areal-project.png" alt="" width="22" height="22"><a href="https://github.com/areal-project/AReaL">areal-project/AReaL</a> <span>5.9k stars</span></p>
           <p class="blurb">A reinforcement learning bridge for LLM agents. I work on its engine and its service layer.</p>
-          <ol class="claims" start="10">
+          <ol class="claims" start="14">
             <li><a href="https://github.com/areal-project/AReaL/pull/1564"><span class="c-t">Engine: per-PP weight sync is gated on the SGLang backend.</span><span class="c-w">Before, Megatron training with vLLM rollouts aborted whenever the two pipeline-parallel sizes differed.</span><span class="c-m"><b>#1564</b> 28 Jul 2026 <i>+192 −9</i></span></a></li>
             <li><a href="https://github.com/areal-project/AReaL/pull/1179"><span class="c-t">The data blueprint is mounted via WSGI, and the engine blueprint adopts Pydantic.</span><span class="c-w">Removes about 60 lines of endpoint logic that existed twice.</span><span class="c-m"><b>#1179</b> 16 Apr 2026 <i>+135 −162</i></span></a></li>
             <li><a href="https://github.com/areal-project/AReaL/pull/1154"><span class="c-t">Manual JSON parsing is replaced with Pydantic models.</span><span class="c-w">FastAPI now validates shard requests, in place of hand-written type checks.</span><span class="c-m"><b>#1154</b> 13 Apr 2026 <i>+89 −83</i></span></a></li>
